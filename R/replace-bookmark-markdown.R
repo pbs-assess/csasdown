@@ -72,14 +72,14 @@ trim_pandoc_fragment_spaces <- function(fragment) {
   if (is.null(fragment) || !nzchar(fragment)) return(fragment)
 
   fragment <- sub(
-    '^(<w:r\\b[^>]*>.*?<w:t[^>]*>)\\s+',
+    '^(<w:r\\b[^>]*>(?:(?!<w:t[ >]).)*<w:t(?: [^>]*)?>)\\s+',
     "\\1",
     fragment,
     perl = TRUE
   )
 
   sub(
-    '\\s+(</w:t>.*?</w:r>)$',
+    '\\s+(</w:t>(?:(?!<w:t[ >]).)*</w:r>)$',
     "\\1",
     fragment,
     perl = TRUE

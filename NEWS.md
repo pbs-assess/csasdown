@@ -1,5 +1,8 @@
 # csasdown development version
 
+* Fix missing spaces in frontmatter text, such as between authors on the tech
+  report cover page.
+
 * Require the resdoc abstract section to be the first top-level heading
   (`# ABSTRACT`, or `# RÉSUMÉ` in French) and give a clearer error message
   when it is missing.

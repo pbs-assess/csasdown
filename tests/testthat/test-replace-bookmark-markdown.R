@@ -145,3 +145,21 @@ test_that("replace_bookmarks_with_markdown warns on missing bookmark", {
     "not found"
   )
 })
+
+
+test_that("markdown fragments keep spaces between runs", {
+  skip_on_cran()
+
+  fragment_text <- function(text) {
+    xml <- markdown_to_pandoc_fragments(list(x = text))$x
+    runs <- regmatches(xml, gregexpr("<w:t[ >][^<]*</w:t>", xml))[[1]]
+    paste(gsub("<[^>]*>", "", runs), collapse = "")
+  }
+
+  expect_identical(
+    fragment_text("Ann A. One^1^,\nBob Two^1^, and\nCat Three^1^\n"),
+    "Ann A. One1, Bob Two1, and Cat Three1"
+  )
+  expect_identical(fragment_text("A B^1^ and C D^2^"), "A B1 and C D2")
+  expect_identical(fragment_text("*Genus species* and more"), "Genus species and more")
+})
