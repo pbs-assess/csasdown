@@ -136,7 +136,7 @@ fix_table_caption_xml <- function(xml_content) {
   # Fix appendix caption spacing: remove trailing space after "Table A." in <w:t> tags
   # Pattern: <w:t ...>Table A. </w:t> -> <w:t ...>Table A.</w:t>
   xml_content <- gsub(
-    '(Table [A-Z])\\. </w:t>',
+    '((?:Table|Tableau) [A-Z])\\. </w:t>',
     '\\1.</w:t>',
     xml_content,
     perl = TRUE
@@ -415,14 +415,14 @@ fix_appendix_crossrefs_xml <- function(xml_content) {
   }
 
   # Find table captions with appendix prefixes
-  tab_caption_pattern <- '<w:t[^>]*>Table ([A-Z])\\.</w:t>[^<]*</w:r>\\s*<w:bookmarkStart[^>]+w:name="([^"]+)"'
+  tab_caption_pattern <- '<w:t[^>]*>(?:Table|Tableau) ([A-Z])\\.</w:t>[^<]*</w:r>\\s*<w:bookmarkStart[^>]+w:name="([^"]+)"'
 
   tab_matches <- gregexpr(tab_caption_pattern, xml_content, perl = TRUE)
   if (tab_matches[[1]][1] != -1) {
     match_list <- regmatches(xml_content, tab_matches, invert = FALSE)
     for (full_match in match_list[[1]]) {
       # Extract the letter
-      letter_match <- regexpr('>Table ([A-Z])\\.', full_match, perl = TRUE)
+      letter_match <- regexpr('>(?:Table|Tableau) ([A-Z])\\.', full_match, perl = TRUE)
       letter_start <- attr(letter_match, "capture.start")[1]
       letter_length <- attr(letter_match, "capture.length")[1]
       appendix_letter <- substr(full_match, letter_start, letter_start + letter_length - 1)
@@ -1364,7 +1364,7 @@ make_auto_fig_alt_hook <- function() {
         layout = "autofit",
         caption = list(
           style = "Table Caption",
-          pre = "Table", sep = ". ",
+          pre = if (french) "Tableau" else "Table", sep = ". ",
           fp_text = officer::fp_text_lite(bold = FALSE)
         ),
         conditional = list(

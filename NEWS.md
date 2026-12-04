@@ -1,5 +1,14 @@
 # csasdown development version
 
+* Render FSAR/FSRR documents in French when `french: true`: French title,
+  region, short title, CSA address, "CONTEXTE" heading, back matter, citation
+  order, and a French reference template with French headers and logo. #52
+
+* Use "Tableau" instead of "Table" for table captions in French documents. #52
+
+* Use the FSRR ISSN and catalogue numbers (Fs70-7) in FSRR back matter instead
+  of the FSAR ones.
+
 * Fix missing spaces in frontmatter text, such as between authors on the tech
   report cover page.
 

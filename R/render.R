@@ -279,6 +279,7 @@ render_sar <- function(
   x <- rmarkdown::yaml_front_matter("index.Rmd")
 
   is_fsrr <- identical(document_type, "fsrr")
+  french <- isTRUE(x$output[[1]]$french)
   if (is_fsrr) {
     x$context <- gsub(
       "This Science Advisory Report is from the",
@@ -292,14 +293,23 @@ render_sar <- function(
       x$context,
       fixed = TRUE
     )
+    x$context <- gsub(
+      "Le pr\u00e9sent avis scientifique d\u00e9coule de",
+      "La pr\u00e9sente r\u00e9ponse des Sciences d\u00e9coule de",
+      x$context,
+      fixed = TRUE
+    )
   }
 
   english_citation_type <- if (is_fsrr) "Sci. Resp." else "Sci. Advis. Rep."
   french_citation_type <- if (is_fsrr) "R\u00e9p. des Sci." else "Avis sci."
+  cat_series <- if (is_fsrr) "Fs70-7" else "Fs70-6"
+  english_citation <- paste0("DFO. ", x$year, ". ", x$english_title, ". DFO Can. Sci. Advis. Sec. ", english_citation_type, " ", x$year, "/", x$report_number, ". doi: xxx.xxx.xxx.")
+  french_citation <- paste0("MPO. ", x$year, ". ", x$french_title, ". Secr. can. des avis sci. du MPO. ", french_citation_type, " ", x$year, "/", x$report_number, ". doi : xxx.xxx.xxx.")
 
   title_and_context <- c(
-    '::: {custom-style="Heading 1"}', toupper(x$english_title), ":::\n",
-    '::: {custom-style="Heading 2"}', "CONTEXT", ":::\n",
+    '::: {custom-style="Heading 1"}', toupper(if (french) x$french_title else x$english_title), ":::\n",
+    '::: {custom-style="Heading 2"}', if (french) "CONTEXTE" else "CONTEXT", ":::\n",
     '::: {custom-style="Body Text"}', x$context, ":::\n"
   )
 
@@ -312,29 +322,55 @@ render_sar <- function(
   # and this line where you want the references to appear:
   # <div id="refs"></div>
 
-  backmatter <- c(
-    "## THIS REPORT IS AVAILABLE FROM THE:{-}\n",
-    '::: {custom-style="Body Text + Centered"}',
-    x$english_csa_address,
-    "E-Mail:", x$email, "\\",
-    "Internet address: [www.dfo-mpo.gc.ca/csas-sccs/](www.dfo-mpo.gc.ca/csas-sccs/)\n",
-    "ISSN 1919-5087\\",
-    paste0("ISBN 978-0-660-xxxxx-x&#9;Cat. No. Fs70-6/", x$year, "-nnnE-PDF\\"),
-    "\u00a9 His Majesty the King in Right of Canada, as represented by the Minister of the\\
+  if (french) {
+    backmatter <- c(
+      "## CE RAPPORT EST DISPONIBLE AUPR\u00c8S DU :{-}\n",
+      '::: {custom-style="Body Text + Centered"}',
+      x$french_csa_address,
+      "Courriel :", x$email, "\\",
+      "Adresse Internet : [www.dfo-mpo.gc.ca/csas-sccs/](www.dfo-mpo.gc.ca/csas-sccs/)\n",
+      paste0("ISSN ", if (is_fsrr) "1919-3815" else "1919-5117", "\\"),
+      paste0("ISBN 978-0-660-xxxxx-x&#9;N\u00b0 cat. ", cat_series, "/", x$year, "-nnnF-PDF\\"),
+      "\u00a9 Sa Majest\u00e9 le Roi du chef du Canada, repr\u00e9sent\u00e9 par le ministre du\\
+                  minist\u00e8re des P\u00eaches et des Oc\u00e9ans,", x$year, "\n",
+      "DOI : xxx.xxx.xxx\n",
+      "Ce rapport est publi\u00e9 sous la [Licence du gouvernement ouvert \u2013 Canada](https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada)\n",
+      "MOBIUS", # To be replaced below with image using officer
+      ":::\n",
+      "\nLa pr\u00e9sente publication doit \u00eatre cit\u00e9e comme suit :\n",
+      '::: {custom-style="citation"}',
+      french_citation,
+      ":::",
+      "\n*Also available in English:*\n",
+      '::: {custom-style="citation"}',
+      paste0("*", english_citation, "*"),
+      ":::"
+    )
+  } else {
+    backmatter <- c(
+      "## THIS REPORT IS AVAILABLE FROM THE:{-}\n",
+      '::: {custom-style="Body Text + Centered"}',
+      x$english_csa_address,
+      "E-Mail:", x$email, "\\",
+      "Internet address: [www.dfo-mpo.gc.ca/csas-sccs/](www.dfo-mpo.gc.ca/csas-sccs/)\n",
+      paste0("ISSN ", if (is_fsrr) "1919-3769" else "1919-5087", "\\"),
+      paste0("ISBN 978-0-660-xxxxx-x&#9;Cat. No. ", cat_series, "/", x$year, "-nnnE-PDF\\"),
+      "\u00a9 His Majesty the King in Right of Canada, as represented by the Minister of the\\
                   Department of Fisheries and Oceans,", x$year, "\n",
-    "DOI: xxx.xxx.xxx\n",
-    "This report is published under the [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada)\n",
-    "MOBIUS", # To be replaced below with image using officer
-    ":::\n",
-    "\nCorrect citation for this publication:\n",
-    '::: {custom-style="citation"}',
-    paste0("DFO. ", x$year, ". ", x$english_title, ". DFO Can. Sci. Advis. Sec. ", english_citation_type, " ", x$year, "/", x$report_number, ". doi: xxx.xxx.xxx."),
-    ":::",
-    "\n*Aussi disponible en fran\u00e7ais:*\n",
-    '::: {custom-style="citation"}',
-    paste0("*MPO. ", x$year, ". ", x$french_title, ". Secr. can. des avis sci. du MPO. ", french_citation_type, " ", x$year, "/", x$report_number, ". doi: xxx.xxx.xxx.*"),
-    ":::"
-  )
+      "DOI: xxx.xxx.xxx\n",
+      "This report is published under the [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada)\n",
+      "MOBIUS", # To be replaced below with image using officer
+      ":::\n",
+      "\nCorrect citation for this publication:\n",
+      '::: {custom-style="citation"}',
+      english_citation,
+      ":::",
+      "\n*Aussi disponible en fran\u00e7ais:*\n",
+      '::: {custom-style="citation"}',
+      paste0("*", french_citation, "*"),
+      ":::"
+    )
+  }
 
   writeLines(c(title_and_context, content, backmatter), con = first_content_fn)
   cli_alert_success("Pre-processing complete")
@@ -367,14 +403,18 @@ render_sar <- function(
   if (is_fsrr) {
     doc <- officer::headers_replace_all_text(
       doc,
-      "Advisory Report",
-      "Response",
+      if (french) "Avis" else "Advisory Report",
+      if (french) "R\u00e9ponse" else "Response",
       warn = FALSE
     )
+    if (french) {
+      doc <- officer::headers_replace_all_text(doc, "scientifique ", "des Sciences ", warn = FALSE)
+    }
   }
-  doc <- officer::headers_replace_text_at_bkm(doc, "region_name", x$english_region)
-  doc <- officer::headers_replace_text_at_bkm(doc, "region_name_rest", x$english_region) # non-first page
-  doc <- officer::headers_replace_text_at_bkm(doc, "short_title", x$english_title_short) # non-first page
+  region <- if (french) x$french_region else x$english_region
+  doc <- officer::headers_replace_text_at_bkm(doc, "region_name", region)
+  doc <- officer::headers_replace_text_at_bkm(doc, "region_name_rest", region) # non-first page
+  doc <- officer::headers_replace_text_at_bkm(doc, "short_title", if (french) x$french_title_short else x$english_title_short) # non-first page
   doc <- officer::headers_replace_text_at_bkm(doc, "report_year", as.character(x$year))
   doc <- officer::headers_replace_text_at_bkm(doc, "report_number", as.character(x$report_number))
   doc <- officer::footers_replace_text_at_bkm(doc, "release_month", x$release_month)

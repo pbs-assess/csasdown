@@ -152,7 +152,7 @@ appendix_tab_opts <- function(appendix_letter = NULL) {
 
   # Set default chunk options for tables in this appendix
   knitr::opts_chunk$set(
-    tab.cap.pre = paste0("Table ", appendix_letter, "."),
+    tab.cap.pre = paste0(if (is_french_doc()) "Tableau " else "Table ", appendix_letter, "."),
     tab.lp = paste0("tab:", appendix_letter),
     tab.autonum.start_at = 1
   )
@@ -201,4 +201,8 @@ appendix_table_caption <- function(caption, appendix_letter = NULL) {
   # For now, just return the caption as-is
   # The numbering will be handled by chunk options
   caption
+}
+
+is_french_doc <- function() {
+  isTRUE(rmarkdown::metadata$output[[1]]$french)
 }

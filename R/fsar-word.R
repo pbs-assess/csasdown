@@ -3,7 +3,7 @@
 #' @export
 fsar_docx <- function(...) {
   .csasdown_docx_base(
-    reference_docx = "fsar-template.docx",
+    reference_docx = fsar_reference_docx(...),
     link_citations = FALSE,
     template_dir = "csas-docx",
     use_pandoc_highlight = TRUE,
@@ -15,10 +15,14 @@ fsar_docx <- function(...) {
 #' @export
 fsrr_docx <- function(...) {
   .csasdown_docx_base(
-    reference_docx = "fsar-template.docx",
+    reference_docx = fsar_reference_docx(...),
     link_citations = FALSE,
     template_dir = "csas-docx",
     use_pandoc_highlight = TRUE,
     ...
   )
+}
+
+fsar_reference_docx <- function(...) {
+  if (isTRUE(list(...)$french)) "fsar-template-french.docx" else "fsar-template.docx"
 }
