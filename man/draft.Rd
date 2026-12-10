@@ -9,6 +9,7 @@ draft(
   directory = ".",
   edit = FALSE,
   create_rstudio_project = TRUE,
+  french = FALSE,
   ...
 )
 }
@@ -22,6 +23,10 @@ Current directory by default}
 \item{edit}{\code{TRUE} to edit the template immediately.}
 
 \item{create_rstudio_project}{\code{TRUE} to create an RStudio project file.}
+
+\item{french}{\code{TRUE} to set up a French document (\code{french: true}). For
+\code{fsar} and \code{fsrr}, this also uses French section headings and French
+placeholder text for \code{context}.}
 
 \item{...}{Other arguments to pass to \code{\link[rmarkdown:draft]{rmarkdown::draft()}}.}
 }

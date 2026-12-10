@@ -1,5 +1,10 @@
 # csasdown development version
 
+* Add `french` argument to `draft()`. `draft("fsar", french = TRUE)` and
+  `draft("fsrr", french = TRUE)` set `french: true` and use French section
+  headings and French context placeholder text. English FSAR/FSRR drafts no
+  longer include the unused `01-fsar-FR.Rmd`.
+
 * Render FSAR/FSRR documents in French when `french: true`: French title,
   region, short title, CSA address, "CONTEXTE" heading, back matter, citation
   order, and a French reference template with French headers and logo. #52

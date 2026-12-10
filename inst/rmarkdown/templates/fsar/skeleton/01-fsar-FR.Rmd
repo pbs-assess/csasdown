@@ -200,7 +200,7 @@ flextable(participants) |>
 <!-- Ajouter les références citées: -->
 <div id="refs"></div>
 
-## APPENDIX
+## ANNEXE
 
 [Section optionnelle.]
 

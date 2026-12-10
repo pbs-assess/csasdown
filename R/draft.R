@@ -8,6 +8,9 @@
 #' Current directory by default
 #' @param edit `TRUE` to edit the template immediately.
 #' @param create_rstudio_project `TRUE` to create an RStudio project file.
+#' @param french `TRUE` to set up a French document (`french: true`). For
+#' `fsar` and `fsrr`, this also uses French section headings and French
+#' placeholder text for `context`.
 #' @param ... Other arguments to pass to [rmarkdown::draft()].
 #'
 #' @details This is a light wrapper around [rmarkdown::draft()]. Consult that
@@ -40,6 +43,7 @@ draft <- function(
     directory = ".",
     edit = FALSE,
     create_rstudio_project = TRUE,
+    french = FALSE,
     ...) {
   if (!dir.exists(directory)) {
     cli_abort("The directory {directory} does not exist")
@@ -90,6 +94,39 @@ draft <- function(
       fixed = TRUE
     )
     writeLines(bookdown_content, "_bookdown.yml")
+  }
+
+  if (template == "fsar") {
+    if (french) {
+      unlink("01-fsar.Rmd")
+      file.rename("01-fsar-FR.Rmd", "01-fsar.Rmd")
+    } else {
+      unlink("01-fsar-FR.Rmd")
+    }
+  }
+
+  if (french) {
+    index_content <- readLines("index.Rmd", warn = FALSE)
+    index_content <- sub("french: false", "french: true", index_content, fixed = TRUE)
+    if (template == "fsar") {
+      context <- readLines(
+        system.file("rmarkdown", "templates", "fsar", "context-french.txt", package = "csasdown"),
+        encoding = "UTF-8",
+        warn = FALSE
+      )
+      if (type == "fsrr") {
+        context <- sub(
+          "Le pr\u00e9sent avis scientifique d\u00e9coule de",
+          "La pr\u00e9sente r\u00e9ponse des Sciences d\u00e9coule de",
+          context,
+          fixed = TRUE
+        )
+      }
+      start <- grep("^context: \\|", index_content)
+      end <- start + which(index_content[-seq_len(start)] == "")[1]
+      index_content <- c(index_content[seq_len(start)], context, index_content[end:length(index_content)])
+    }
+    writeLines(index_content, "index.Rmd", useBytes = TRUE)
   }
 
   if (!file.exists(".gitignore")) {
