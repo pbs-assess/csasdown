@@ -53,6 +53,9 @@ draft <- function(
   setwd(directory)
 
   type <- match.arg(type)
+  if (french && type == "sr") {
+    cli_abort("French SRs are not implemented yet.")
+  }
   template <- if (type == "fsrr") "fsar" else type
 
   cli_alert_success("Drafting a new {type} project")

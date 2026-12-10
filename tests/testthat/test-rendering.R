@@ -30,6 +30,17 @@ test_that("sr builds", {
   setwd(wd)
 })
 
+test_that("French sr draft errors", {
+  testing_path <- file.path(tempdir(), "sr_french")
+  unlink(testing_path, recursive = TRUE, force = TRUE)
+  dir.create(testing_path, showWarnings = FALSE)
+  expect_error(
+    draft("sr", directory = testing_path, edit = FALSE, french = TRUE),
+    "not implemented"
+  )
+  expect_false(file.exists(file.path(testing_path, "index.Rmd")))
+})
+
 test_that("FSAR builds", {
   wd <- getwd()
   testing_path <- file.path(tempdir(), "fsar")
