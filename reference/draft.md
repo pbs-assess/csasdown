@@ -10,6 +10,7 @@ draft(
   directory = ".",
   edit = FALSE,
   create_rstudio_project = TRUE,
+  french = FALSE,
   ...
 )
 ```
@@ -33,6 +34,12 @@ draft(
 - create_rstudio_project:
 
   `TRUE` to create an RStudio project file.
+
+- french:
+
+  `TRUE` to set up a French document (`french: true`). For `fsar` and
+  `fsrr`, this also uses French section headings and French placeholder
+  text for `context`.
 
 - ...:
 
