@@ -37,7 +37,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/transitioning-from-csasdowntex.html">Transitioning from csasdowntex (LaTeX) to csasdown (.docx)</a></li>
+<li><a class="dropdown-item" href="../articles/tables.html">Tables in csasdown</a></li>
+    <li><a class="dropdown-item" href="../articles/transitioning-from-csasdowntex.html">Transitioning from csasdowntex (LaTeX) to csasdown (.docx)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -243,10 +244,9 @@ With the default <code>out.width = "80%"</code>,
 the size with <code>out.width</code> as a string with units, such as
 <code>"80%"</code> or <code>"6in"</code>. A bare number means pixels,
 and <code>fig.width</code>/<code>fig.height</code> have no effect:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="in">``` r</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"figs/my-figure.png"</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="in">```{r my-figure, fig.cap = "My figure caption.", out.width = "80%"}</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="in">knitr::include_graphics("figs/my-figure.png")</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="tables">Tables<a class="anchor" aria-label="anchor" href="#tables"></a>
@@ -270,12 +270,11 @@ style:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">csasdowntex</span><span class="fu">::</span><span class="fu">csas_table</span><span class="op">(</span><span class="va">df</span>, caption <span class="op">=</span> <span class="st">"Table caption goes here."</span>, col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Year"</span>, <span class="st">"Catch (t)"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>becomes:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="in">``` r</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">flextable</span>(df) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="fu">set_caption</span>(<span class="at">caption =</span> <span class="st">"Table caption goes here."</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Year"</span>, <span class="st">"Catch (t)"</span>))</span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="in">```{r my-table}</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="in">flextable(df) |&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="in">  set_caption(caption = "Table caption goes here.") |&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="in">  set_header_labels(values = c("Year", "Catch (t)"))</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>Reference it with <code>Table \@ref(tab:my-table)</code>, where
 <code>my-table</code> is the chunk label. The <code>(\#tab:label)</code>
 caption suffix from kable isn’t needed.</p>
@@ -289,7 +288,7 @@ caption suffix from kable isn’t needed.</p>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/padding.html" class="external-link">padding</a></span><span class="op">(</span>padding.bottom <span class="op">=</span> <span class="fl">5</span>, part <span class="op">=</span> <span class="st">"body"</span><span class="op">)</span> <span class="op">|&gt;</span>  <span class="co"># extra space between rows of text tables</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/align.html" class="external-link">align</a></span><span class="op">(</span>j <span class="op">=</span> <span class="fl">2</span>, align <span class="op">=</span> <span class="st">"right"</span>, part <span class="op">=</span> <span class="st">"body"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/valign.html" class="external-link">valign</a></span><span class="op">(</span>valign <span class="op">=</span> <span class="st">"top"</span>, part <span class="op">=</span> <span class="st">"body"</span><span class="op">)</span> <span class="op">|&gt;</span>       <span class="co"># default is centred</span></span>
-<span>  <span class="fu">ftExtra</span><span class="fu">::</span><span class="fu">colformat_md</span><span class="op">(</span><span class="op">)</span>                        <span class="co"># Markdown inside cells</span></span></code></pre></div>
+<span>  <span class="fu">ftExtra</span><span class="fu">::</span><span class="fu"><a href="https://ftextra.atusy.net/reference/colformat_md.html" class="external-link">colformat_md</a></span><span class="op">(</span><span class="op">)</span>                        <span class="co"># Markdown inside cells</span></span></code></pre></div>
 <p>Things to watch for:</p>
 <ul>
 <li>
@@ -300,7 +299,7 @@ first, or use
 <li>
 <strong>LaTeX in cells</strong> (e.g., <code>\textit{}</code> or
 <code>$\alpha$</code>) won’t render. Use Markdown with
-<code>ftExtra::colformat_md()</code>, or flextable’s
+<code><a href="https://ftextra.atusy.net/reference/colformat_md.html" class="external-link">ftExtra::colformat_md()</a></code>, or flextable’s
 <code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code> with <code><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i()</a></code>,
 <code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, etc.</li>
 <li>

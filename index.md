@@ -225,13 +225,17 @@ pixels, and `fig.width`/`fig.height` have no effect on existing images.
 Create a table:
 
 ```` markdown
-```{r my-table}
-flextable::flextable(data) |> 
-    set_caption(caption = "My table caption.")
+```{r my-table, tab.cap = "My table caption."}
+flextable::flextable(data)
 ```
 ````
 
 Reference with `Table \@ref(tab:my-table)`.
+
+See the [tables
+vignette](https://pbs-assess.github.io/csasdown/articles/tables.html)
+for formatting, column widths, accessibility requirements and converting
+`kable()` tables.
 
 ### Landscape pages
 

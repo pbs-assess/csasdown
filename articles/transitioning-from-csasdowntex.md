@@ -144,8 +144,7 @@ the size with `out.width` as a string with units, such as `"80%"` or
 no effect:
 
 ```` markdown
-
-``` r
+```{r my-figure, fig.cap = "My figure caption.", out.width = "80%"}
 knitr::include_graphics("figs/my-figure.png")
 ```
 ````
@@ -182,8 +181,7 @@ csasdowntex::csas_table(df, caption = "Table caption goes here.", col_names = c(
 becomes:
 
 ```` markdown
-
-``` r
+```{r my-table}
 flextable(df) |>
   set_caption(caption = "Table caption goes here.") |>
   set_header_labels(values = c("Year", "Catch (t)"))
@@ -215,7 +213,9 @@ Things to watch for:
   [`as.character()`](https://rdrr.io/r/base/character.html) first, or
   use `colformat_num(j = "Year", big.mark = "")`.
 - **LaTeX in cells** (e.g., `\textit{}` or `$\alpha$`) won’t render. Use
-  Markdown with `ftExtra::colformat_md()`, or flextable’s
+  Markdown with
+  [`ftExtra::colformat_md()`](https://ftextra.atusy.net/reference/colformat_md.html),
+  or flextable’s
   [`as_paragraph()`](https://davidgohel.github.io/flextable/reference/as_paragraph.html)
   with
   [`as_i()`](https://davidgohel.github.io/flextable/reference/as_i.html),

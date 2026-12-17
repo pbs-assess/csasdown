@@ -40,7 +40,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/transitioning-from-csasdowntex.html">Transitioning from csasdowntex (LaTeX) to csasdown (.docx)</a></li>
+<li><a class="dropdown-item" href="articles/tables.html">Tables in csasdown</a></li>
+    <li><a class="dropdown-item" href="articles/transitioning-from-csasdowntex.html">Transitioning from csasdowntex (LaTeX) to csasdown (.docx)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -233,11 +234,11 @@
 <h3 id="tables">Tables<a class="anchor" aria-label="anchor" href="#tables"></a>
 </h3>
 <p>Create a table:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="in">```{r my-table}</span></span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="in">flextable::flextable(data) |&gt; </span></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="in">    set_caption(caption = "My table caption.")</span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="in">```{r my-table, tab.cap = "My table caption."}</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="in">flextable::flextable(data)</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>Reference with <code>Table \@ref(tab:my-table)</code>.</p>
+<p>See the <a href="https://pbs-assess.github.io/csasdown/articles/tables.html">tables vignette</a> for formatting, column widths, accessibility requirements and converting <code>kable()</code> tables.</p>
 </div>
 <div class="section level3">
 <h3 id="landscape-pages">Landscape pages<a class="anchor" aria-label="anchor" href="#landscape-pages"></a>
