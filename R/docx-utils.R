@@ -1302,6 +1302,31 @@ make_auto_fig_alt_hook <- function() {
   }
 }
 
+#' Warn once about numeric out.width/out.height that look like inches
+#'
+#' knitr treats numeric `out.width`/`out.height` as pixels, so a value such as
+#' `out.width = 6.5` gives a tiny figure.
+#' @keywords internal
+#' @noRd
+make_out_size_hook <- function() {
+  warned <- FALSE
+  function(options) {
+    if (warned) return(options)
+    for (opt in c("out.width", "out.height")) {
+      x <- options[[opt]]
+      if (is.numeric(x) && length(x) == 1L && x < 20) {
+        cli::cli_warn(c(
+          "{.code {opt} = {x}} is interpreted by knitr as {x} pixels.",
+          "i" = "Use a string with units instead, e.g. {.code {opt} = \"{x}in\"} or {.code \"100%\"}."
+        ))
+        warned <<- TRUE
+        break
+      }
+    }
+    options
+  }
+}
+
 #' Base function for creating CSAS docx output formats
 #'
 #' @description Internal function that contains shared logic for all CSAS docx
@@ -1435,6 +1460,9 @@ make_auto_fig_alt_hook <- function() {
     options
   }
   base$knitr$opts_hooks$auto_alt_text <- make_auto_fig_alt_hook()
+  out_size_hook <- make_out_size_hook()
+  base$knitr$opts_hooks$out.width <- out_size_hook
+  base$knitr$opts_hooks$out.height <- out_size_hook
 
   base <- add_caption_fix_postprocessor(base, reference_docx = ref_docx_path)
 

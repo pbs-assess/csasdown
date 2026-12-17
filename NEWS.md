@@ -4,6 +4,9 @@
   errored, and `fig.cap = I(my_cap)`, which warned and skipped a number in the
   automatic figure alt text. #53
 
+* Warn when `out.width` or `out.height` is a small number such as `6.5`, which
+  knitr interprets as pixels rather than inches. #53
+
 * Add `french` argument to `draft()`. `draft("fsar", french = TRUE)` and
   `draft("fsrr", french = TRUE)` set `french: true` and use French section
   headings and French context placeholder text. English FSAR/FSRR drafts no
