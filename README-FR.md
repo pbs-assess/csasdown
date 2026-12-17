@@ -230,6 +230,12 @@ knitr::include_graphics("figs/mafigure.png", dpi = NA)
 ```
 ````
 
+Le rapport hauteur/largeur provient du fichier image. Définissez la
+taille avec `out.width` sous forme de texte avec unités, p. ex.
+`out.width = "80%"` ou `out.width = "6in"`. Un nombre seul comme
+`out.width = 6` est interprété en pixels, et `fig.width`/`fig.height`
+n’ont aucun effet sur les images existantes.
+
 ### Tableaux
 
 Créez un tableau:

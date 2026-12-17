@@ -214,6 +214,11 @@ knitr::include_graphics("figs/myfigure.png", dpi = NA)
 ```
 ````
 
+The aspect ratio comes from the image file. Set the size with
+`out.width` as a string with units, e.g., `out.width = "80%"` or
+`out.width = "6in"`. A plain number such as `out.width = 6` means
+pixels, and `fig.width`/`fig.height` have no effect on existing images.
+
 ### Tables
 
 Create a table:
