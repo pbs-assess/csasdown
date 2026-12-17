@@ -104,6 +104,7 @@ add_resdoc_word_frontmatter2 <- function(index_fn, yaml_fn = "_bookdown.yml", ve
 
   # fix missing namespaces
   fix_missing_namespaces("tmp-frontmatter.docx")
+  content_breaks <- prepare_embedded_sections(book_filename)
 
   full_doc <- officer::read_docx("tmp-frontmatter.docx") |>
     officer::cursor_end() |>
@@ -111,6 +112,9 @@ add_resdoc_word_frontmatter2 <- function(index_fn, yaml_fn = "_bookdown.yml", ve
     officer::docx_set_settings(even_and_odd_headers = FALSE)
 
   print(full_doc, target = book_filename)
+  if (content_breaks > 0) {
+    set_section_page_numbering(book_filename, format = "decimal", start = NULL)
+  }
 
   # fix table caption alignment in the final assembled document
   fix_table_caption_alignment(book_filename, reference_docx = "resdoc-content-2026.docx")

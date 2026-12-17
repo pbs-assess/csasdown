@@ -1,5 +1,10 @@
 # csasdown development version
 
+* Support landscape pages from officedown's `<!---BLOCK_LANDSCAPE_START--->` /
+  `<!---BLOCK_LANDSCAPE_STOP--->` macros. Section breaks in the content now use
+  Letter size and the document's margins, keep the footers, and no longer
+  break the page numbering in Research Documents and reports. #24
+
 * Fix figure captions given as R objects (e.g., `fig.cap = my_cap`), which
   errored, and `fig.cap = I(my_cap)`, which warned and skipped a number in the
   automatic figure alt text. #53

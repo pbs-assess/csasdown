@@ -1023,6 +1023,7 @@ add_caption_fix_postprocessor <- function(base_format, reference_docx) {
 
     # Fix table caption centering issue
     fix_table_caption_alignment(output_file, reference_docx = reference_docx)
+    edit_document_xml(output_file, fix_section_breaks_xml)
 
     output_file
   }
@@ -1074,11 +1075,11 @@ set_section_page_numbering <- function(docx_path, format = NULL, start = 1, sect
 
   target_section_modified <- gsub('<w:pgNumType[^>]*/?>', '', target_section, perl = TRUE)
 
-  if (!is.null(format)) {
-    pgnum_tag <- sprintf('<w:pgNumType w:fmt="%s" w:start="%d"/>', format, start)
-  } else {
-    pgnum_tag <- sprintf('<w:pgNumType w:start="%d"/>', start)
-  }
+  pgnum_attrs <- c(
+    if (!is.null(format)) sprintf('w:fmt="%s"', format),
+    if (!is.null(start)) sprintf('w:start="%d"', as.integer(start))
+  )
+  pgnum_tag <- sprintf("<w:pgNumType %s/>", paste(pgnum_attrs, collapse = " "))
 
   target_section_modified <- if (grepl("<w:cols", target_section_modified, fixed = TRUE)) {
     sub("<w:cols", paste0(pgnum_tag, "<w:cols"), target_section_modified, fixed = TRUE)
@@ -1099,6 +1100,94 @@ set_section_page_numbering <- function(docx_path, format = NULL, start = 1, sect
   zip::zip(zipfile = file.path(old_wd, docx_path), files = files, mode = "mirror", include_directories = FALSE)
 
   invisible(docx_path)
+}
+
+#' Apply a function to the document.xml of a .docx
+#' @keywords internal
+#' @noRd
+edit_document_xml <- function(docx_path, fn) {
+  dir <- tempfile()
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  utils::unzip(docx_path, exdir = dir)
+  path <- file.path(dir, "word", "document.xml")
+  xml <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  writeLines(fn(xml), path, useBytes = TRUE)
+  zip_docx_dir(dir, docx_path)
+}
+
+#' Count the section breaks before the final section in document.xml
+#' @keywords internal
+#' @noRd
+count_section_breaks_xml <- function(xml_content) {
+  max(lengths(regmatches(xml_content, gregexpr("<w:sectPr\\b", xml_content, perl = TRUE))) - 1L, 0L)
+}
+
+#' Normalize section breaks within the body (e.g., from officedown's
+#' landscape macros) to the page size and margins of the final section
+#'
+#' @param refs `"final"` gives each break the final section's header/footer
+#'   references; `"none"` drops them so each section inherits from the one
+#'   before (needed when the document is embedded with `body_add_docx()`).
+#' @param restart_numbering Restart arabic page numbers at the first section.
+#' @keywords internal
+#' @noRd
+fix_section_breaks_xml <- function(xml_content, refs = c("final", "none"),
+                                   restart_numbering = FALSE) {
+  refs <- match.arg(refs)
+  m <- gregexpr("(?s)<w:sectPr\\b[^>]*>.*?</w:sectPr>", xml_content, perl = TRUE)
+  sects <- regmatches(xml_content, m)[[1]]
+  n <- length(sects)
+  if (n < 2) return(xml_content)
+
+  final <- sects[n]
+  first_match <- function(x, pattern) paste(regmatches(x, regexpr(pattern, x, perl = TRUE)), collapse = "")
+  pgsz_attr <- function(x, a) {
+    regmatches(x, regexec(sprintf('<w:pgSz\\b[^>]*\\bw:%s="([^"]*)"', a), x))[[1]][2]
+  }
+  dims <- as.integer(c(pgsz_attr(final, "w"), pgsz_attr(final, "h")))
+  pgmar <- first_match(final, "<w:pgMar\\b[^>]*/>")
+  final_refs <- if (refs == "final") {
+    paste(regmatches(final, gregexpr("<w:(header|footer)Reference\\b[^>]*/>", final))[[1]], collapse = "")
+  } else {
+    ""
+  }
+
+  sects[-n] <- vapply(seq_len(n - 1), function(i) {
+    s <- sects[i]
+    pgsz <- if (identical(pgsz_attr(s, "orient"), "landscape")) {
+      sprintf('<w:pgSz w:w="%d" w:h="%d" w:orient="landscape"/>', max(dims), min(dims))
+    } else {
+      sprintf('<w:pgSz w:w="%d" w:h="%d"/>', min(dims), max(dims))
+    }
+    pgnum <- if (!restart_numbering) {
+      first_match(s, "<w:pgNumType\\b[^>]*/>")
+    } else if (i == 1) {
+      '<w:pgNumType w:fmt="decimal" w:start="1"/>'
+    } else {
+      '<w:pgNumType w:fmt="decimal"/>'
+    }
+    paste0(
+      "<w:sectPr>", final_refs, '<w:type w:val="nextPage"/>', pgsz, pgmar, pgnum,
+      first_match(s, "<w:cols\\b[^>]*/>"), "</w:sectPr>"
+    )
+  }, character(1))
+  regmatches(xml_content, m) <- list(sects)
+  xml_content
+}
+
+#' Prepare section breaks in content that will be embedded with
+#' `body_add_docx()`, restarting page numbers at its first section
+#'
+#' @return The number of section breaks in the content.
+#' @keywords internal
+#' @noRd
+prepare_embedded_sections <- function(docx_path) {
+  n <- 0L
+  edit_document_xml(docx_path, function(xml) {
+    n <<- count_section_breaks_xml(xml)
+    fix_section_breaks_xml(xml, refs = "none", restart_numbering = TRUE)
+  })
+  n
 }
 
 #' Insert a section break after the abstract section
@@ -1616,6 +1705,7 @@ assemble_report_docx <- function(target, frontmatter = "tmp-frontmatter.docx",
       officer::body_set_default_section(section()) |>
       print(target = part)
   }
+  content_breaks <- prepare_embedded_sections(content)
 
   doc <- officer::read_docx(frontmatter) |>
     officer::body_end_block_section(officer::block_section(section(type = "continuous"))) |>
@@ -1634,7 +1724,9 @@ assemble_report_docx <- function(target, frontmatter = "tmp-frontmatter.docx",
   print(doc, target = target)
 
   set_section_page_numbering(target, format = "lowerRoman", start = 1, section_index = 3)
-  set_section_page_numbering(target, format = "decimal", start = 1, section_index = -1)
+  set_section_page_numbering(target,
+    format = "decimal", start = if (content_breaks == 0) 1, section_index = -1
+  )
   invisible(target)
 }
 

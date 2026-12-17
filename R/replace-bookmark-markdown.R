@@ -29,6 +29,7 @@ replace_once <- function(x, m, replacement) {
 }
 
 zip_docx_dir <- function(dir, target) {
+  target <- normalizePath(target, winslash = "/", mustWork = FALSE)
   if (file.exists(target)) unlink(target)
 
   old <- setwd(dir)
@@ -43,7 +44,7 @@ zip_docx_dir <- function(dir, target) {
   )
 
   zip::zip(
-    zipfile = normalizePath(target, winslash = "/", mustWork = FALSE),
+    zipfile = target,
     files = files,
     mode = "mirror",
     include_directories = FALSE

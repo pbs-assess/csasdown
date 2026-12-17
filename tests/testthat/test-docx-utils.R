@@ -99,3 +99,31 @@ test_that("equation numbers are right-aligned and restart in appendices", {
   expect_match(out, "<m:t>B.1</m:t>", fixed = TRUE)
   expect_match(out, "See Equation (A.1).", fixed = TRUE)
 })
+
+test_that("fix_section_breaks_xml normalizes officedown landscape sections", {
+  sect <- function(body) paste0("<w:p><w:pPr><w:sectPr>", body, "</w:sectPr></w:pPr></w:p>")
+  xml <- paste0(
+    "<w:body>",
+    sect('<w:footerReference w:type="default" r:id="rId9"/><w:pgMar w:top="1417"/><w:pgSz w:h="16838" w:w="11906" w:orient="portrait"/><w:type w:val="continuous"/><w:cols/>'),
+    sect('<w:footerReference w:type="default" r:id="rId9"/><w:pgMar w:top="1417"/><w:pgSz w:h="11906" w:w="16838" w:orient="landscape"/><w:type w:val="oddPage"/><w:cols/>'),
+    '<w:sectPr><w:footerReference w:type="default" r:id="rId13"/><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440"/></w:sectPr>',
+    "</w:body>"
+  )
+  expect_equal(count_section_breaks_xml(xml), 2L)
+
+  out <- fix_section_breaks_xml(xml)
+  expect_false(grepl("rId9|1417|11906|oddPage|continuous", out))
+  expect_equal(lengths(regmatches(out, gregexpr('r:id="rId13"', out))), 3L)
+  expect_true(grepl('<w:pgSz w:w="12240" w:h="15840"/>', out, fixed = TRUE))
+  expect_true(grepl('<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>', out, fixed = TRUE))
+  expect_equal(fix_section_breaks_xml(out), out)
+
+  embedded <- fix_section_breaks_xml(out, refs = "none", restart_numbering = TRUE)
+  expect_equal(lengths(regmatches(embedded, gregexpr("Reference", embedded))), 1L)
+  expect_equal(lengths(regmatches(embedded, gregexpr('w:start="1"', embedded))), 1L)
+  expect_equal(lengths(regmatches(embedded, gregexpr('w:fmt="decimal"', embedded))), 2L)
+
+  single <- '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/></w:sectPr>'
+  expect_equal(fix_section_breaks_xml(single), single)
+  expect_equal(count_section_breaks_xml(single), 0L)
+})

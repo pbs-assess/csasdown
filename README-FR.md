@@ -200,6 +200,20 @@ flextable::flextable(data) |>
 
 Faites référence à ce tableau en utilisant `Table \@ref(tab:mon-tableau)`.
 
+### Pages en format paysage
+
+Placez les grands tableaux ou figures sur des pages en format paysage avec les macros d'officedown :
+
+```markdown
+<!---BLOCK_LANDSCAPE_START--->
+
+Contenu en format paysage ici.
+
+<!---BLOCK_LANDSCAPE_STOP--->
+```
+
+csasdown met ces pages au format Lettre, conserve les pieds de page et poursuit la numérotation des pages.
+
 ### Mathématiques
 
 Créez une équation:

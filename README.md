@@ -199,6 +199,20 @@ flextable::flextable(data) |>
 
 Reference with `Table \@ref(tab:my-table)`.
 
+### Landscape pages
+
+Put wide tables or figures on landscape pages with officedown's block macros:
+
+```markdown
+<!---BLOCK_LANDSCAPE_START--->
+
+Landscape content here.
+
+<!---BLOCK_LANDSCAPE_STOP--->
+```
+
+csasdown sets these pages to Letter size, keeps the footers, and continues the page numbering.
+
 ### Math
 
 Create an equation:
