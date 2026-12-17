@@ -5,7 +5,8 @@
 .claude/
 CLAUDE.md
 csasdown.Rproj
-inst/paper.crossref
+paper/paper.crossref
+paper/paper.pdf
 templates/RES2021-eng-content.docx
 ~$*
 .positai

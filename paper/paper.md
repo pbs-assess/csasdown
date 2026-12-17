@@ -32,7 +32,7 @@ affiliations:
  - name: Fisheries and Oceans Canada, Institute of Ocean Sciences, Sidney, BC, Canada
    index: 4
 date: 25 February 2026
-bibliography: refs.bib
+bibliography: paper.bib
 ---
 
 <!-- JOSS welcomes submissions from broadly diverse research areas. For this

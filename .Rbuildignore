@@ -7,8 +7,7 @@
 ^scratch/
 ^data-raw/
 ^README-FR\.md$
-^inst/Makefile$
-^inst/paper\.pdf$
+^paper$
 ^AGENTS\.md$
 ^\.positai$
 ^_pkgdown\.yml$
