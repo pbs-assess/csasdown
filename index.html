@@ -234,22 +234,33 @@
 <p>Reference with <code>Table \@ref(tab:my-table)</code>.</p>
 </div>
 <div class="section level3">
+<h3 id="landscape-pages">Landscape pages<a class="anchor" aria-label="anchor" href="#landscape-pages"></a>
+</h3>
+<p>Put wide tables or figures on landscape pages with officedown’s block macros:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co">&lt;!---BLOCK_LANDSCAPE_START---&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>Landscape content here.</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">&lt;!---BLOCK_LANDSCAPE_STOP---&gt;</span></span></code></pre></div>
+<p>csasdown sets these pages to Letter size, keeps the footers, and continues the page numbering.</p>
+</div>
+<div class="section level3">
 <h3 id="math">Math<a class="anchor" aria-label="anchor" href="#math"></a>
 </h3>
 <p>Create an equation:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>\begin{equation}</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  1 + 1 = 2</span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  (<span class="sc">\#</span>eq:example-eq)</span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>\end{equation}</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>\begin{equation}</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  1 + 1 = 2</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  (<span class="sc">\#</span>eq:example-eq)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>\end{equation}</span></code></pre></div>
 <p>Reference with <code>Equation \@ref(eq:example-eq)</code>.</p>
 <p>Inline math:</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>The symbol $\beta$ represents ...</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>The symbol $\beta$ represents ...</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
 <p>Include citations:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>A statement <span class="co">[</span><span class="ot">e.g., @Smith2024; @Johnson2025</span><span class="co">]</span>. @Johnson2025 said this.</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>A statement <span class="co">[</span><span class="ot">e.g., @Smith2024; @Johnson2025</span><span class="co">]</span>. @Johnson2025 said this.</span></code></pre></div>
 <p>Turns into:</p>
 <blockquote>
 <p>A statement (e.g., Smith et al. 2024, Johnson et al. 2025). Johnson et al. (2025) said this.</p>
@@ -260,7 +271,7 @@
 <h3 id="appendices">Appendices<a class="anchor" aria-label="anchor" href="#appendices"></a>
 </h3>
 <p>Start an appendix:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu"># APPENDIX `r new_appendix()`. ADDITIONAL ANALYSES {#app:additional}</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu"># APPENDIX `r new_appendix()`. ADDITIONAL ANALYSES {#app:additional}</span></span></code></pre></div>
 <p>Reference with <code>Appendix \@ref(app:additional)</code></p>
 </div>
 </div>
@@ -286,7 +297,8 @@
 <div class="section level2">
 <h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
 </h2>
-<p>Bug reports and feature requests are welcome on the <a href="https://github.com/pbs-assess/csasdown/issues" class="external-link">GitHub issue tracker</a>.</p>
+<p>Questions, bug reports, and feature requests are welcome on the <a href="https://github.com/pbs-assess/csasdown/issues" class="external-link">GitHub issue tracker</a>. See the <a href="CONTRIBUTING.html">contributing guide</a> for how to contribute code or documentation.</p>
+<p>Please note that the csasdown project is released with a <a href="CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
@@ -307,6 +319,13 @@
 </ul>
 </div>
 
+<div class="community">
+<h2 data-toc-skip>Community</h2>
+<ul class="list-unstyled">
+<li><a href="CONTRIBUTING.html">Contributing guide</a></li>
+<li><a href="CODE_OF_CONDUCT.html">Code of conduct</a></li>
+</ul>
+</div>
 
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>

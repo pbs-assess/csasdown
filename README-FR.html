@@ -179,20 +179,30 @@
 <p>Faites référence à ce tableau en utilisant <code>Table \@ref(tab:mon-tableau)</code>.</p>
 </div>
 <div class="section level3">
+<h3 id="pages-en-format-paysage">Pages en format paysage<a class="anchor" aria-label="anchor" href="#pages-en-format-paysage"></a></h3>
+<p>Placez les grands tableaux ou figures sur des pages en format paysage avec les macros d’officedown :</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co">&lt;!---BLOCK_LANDSCAPE_START---&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>Contenu en format paysage ici.</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">&lt;!---BLOCK_LANDSCAPE_STOP---&gt;</span></span></code></pre></div>
+<p>csasdown met ces pages au format Lettre, conserve les pieds de page et poursuit la numérotation des pages.</p>
+</div>
+<div class="section level3">
 <h3 id="mathématiques">Mathématiques<a class="anchor" aria-label="anchor" href="#math%C3%A9matiques"></a></h3>
 <p>Créez une équation:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>\begin{equation}</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  1 + 1 = 2</span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  (<span class="sc">\#</span>eq:exemple-eq)</span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>\end{equation}</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>\begin{equation}</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  1 + 1 = 2</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  (<span class="sc">\#</span>eq:exemple-eq)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>\end{equation}</span></code></pre></div>
 <p>Faites référence à cette équation en utilisant <code>Equation \@ref(eq:exemple-eq)</code>.</p>
 <p>Mathématiques en ligne:</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>Le symbole $\beta$ représente ...</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>Le symbole $\beta$ représente ...</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="références">Références<a class="anchor" aria-label="anchor" href="#r%C3%A9f%C3%A9rences"></a></h3>
 <p>Incluez des citations:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>Un énoncé <span class="co">[</span><span class="ot">p.ex., @Smith2024; @Johnson2025</span><span class="co">]</span>. @Johnson2025 a dit ceci.</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>Un énoncé <span class="co">[</span><span class="ot">p.ex., @Smith2024; @Johnson2025</span><span class="co">]</span>. @Johnson2025 a dit ceci.</span></code></pre></div>
 <p>Ceci deviendra:</p>
 <blockquote>
 <p>Un énoncé (p.ex., Smith et al. 2024, Johnson et al. 2025). Johnson et al. (2025) a dit ceci.</p>
@@ -202,7 +212,7 @@
 <div class="section level3">
 <h3 id="annexes">Annexes<a class="anchor" aria-label="anchor" href="#annexes"></a></h3>
 <p>Commencez une annexe:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu"># ANNEXE `r new_appendix()`. ANALYSES SUPPLÉMENTAIRES {#app:supplementaires}</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu"># ANNEXE `r new_appendix()`. ANALYSES SUPPLÉMENTAIRES {#app:supplementaires}</span></span></code></pre></div>
 <p>Faites référence à cette annexe en utilisant <code>Annexe \@ref(app:supplementaires)</code></p>
 </div>
 </div>

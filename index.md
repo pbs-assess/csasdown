@@ -232,6 +232,22 @@ flextable::flextable(data) |>
 
 Reference with `Table \@ref(tab:my-table)`.
 
+### Landscape pages
+
+Put wide tables or figures on landscape pages with officedown’s block
+macros:
+
+``` markdown
+<!---BLOCK_LANDSCAPE_START--->
+
+Landscape content here.
+
+<!---BLOCK_LANDSCAPE_STOP--->
+```
+
+csasdown sets these pages to Letter size, keeps the footers, and
+continues the page numbering.
+
 ### Math
 
 Create an equation:
@@ -301,8 +317,16 @@ output since Tech Reports are not CSAS based.
 
 ## Contributing
 
-Bug reports and feature requests are welcome on the [GitHub issue
-tracker](https://github.com/pbs-assess/csasdown/issues).
+Questions, bug reports, and feature requests are welcome on the [GitHub
+issue tracker](https://github.com/pbs-assess/csasdown/issues). See the
+[contributing
+guide](https://pbs-assess.github.io/csasdown/CONTRIBUTING.md) for how to
+contribute code or documentation.
+
+Please note that the csasdown project is released with a [Contributor
+Code of
+Conduct](https://pbs-assess.github.io/csasdown/CODE_OF_CONDUCT.md). By
+contributing to this project, you agree to abide by its terms.
 
 ## License
 
