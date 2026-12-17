@@ -116,7 +116,7 @@ Set the size with `out.width` as a string with units, such as `"80%"` or `"6in"`
 A bare number means pixels, and `fig.width`/`fig.height` have no effect:
 
 ````markdown
-```{r my-figure, fig.cap = "My figure caption.", out.width = "80%"}
+`r ''````{r my-figure, fig.cap = "My figure caption.", out.width = "80%"}
 knitr::include_graphics("figs/my-figure.png")
 ```
 ````
@@ -149,7 +149,7 @@ csasdowntex::csas_table(df, caption = "Table caption goes here.", col_names = c(
 becomes:
 
 ````markdown
-```{r my-table}
+`r ''````{r my-table}
 flextable(df) |>
   set_caption(caption = "Table caption goes here.") |>
   set_header_labels(values = c("Year", "Catch (t)"))
