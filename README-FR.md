@@ -11,7 +11,7 @@ csasdown est un package R permettant de produire des documents reproductibles co
 Le package applique les exigences de mise en forme établies par le [Secrétariat canadien des avis scientifiques (SCAS)](https://www.dfo-mpo.gc.ca/csas-sccs/index-fra.htm), offre une prise en charge bilingue intégrée (français/anglais) et respecte les normes d'accessibilité requises pour les soumissions au SCAS.
 Pour les rapports techniques, les rapports manuscrits et les rapports statistiques, le package se conformes aux exigences établies par la [Bibliothèque du MPO](https://science-libraries.canada.ca/fra/peches-oceans/) et décrites dans le [Guide pour la préparation des séries de rapports scientifiques de Pêches et Océans Canada](https://publications.gc.ca/site/eng/9.874716/publication.html).
 
-La version originale de csasdown, axée sur les sorties LaTeX et PDF, est toujours disponible sous le nom de [csasdowntex](https://github.com/pbs-assess/csasdowntex). Elle peut être utilisée pour reproduire des rapports antérieurs ou pour créer des Rapports techniques, mais ne doit pas être utilisée pour la soumission de nouveaux Documents de recherche ou de Réponses des sciences au SCCS.
+La version originale de csasdown, axée sur les sorties LaTeX et PDF, est toujours disponible sous le nom de [csasdowntex](https://github.com/pbs-assess/csasdowntex). Elle peut être utilisée pour reproduire des rapports antérieurs ou pour créer des Rapports techniques, mais nous recommandons de produire les Rapports techniques en format .docx avec csasdown, sauf en cas de besoins de mise en forme particuliers. N'utilisez pas csasdowntex pour de nouveaux Documents de recherche ou de nouvelles Réponses des sciences du SCAS.
 
 *This README file is also [available in English](README.md).*
 
@@ -269,7 +269,7 @@ csasdown utilise un pipeline de rendu multi-étapes:
 
 Consultez la [vignette de transition](https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html) (en anglais) pour savoir comment passer d'un projet utilisant l'ancien csasdown basé sur LaTeX (csasdowntex) à csasdown avec une sortie .docx.
 
-Notez qu'il est tout à fait acceptable d'utiliser [csasdowntex](https://github.com/pbs-assess/csasdowntex) pour les Rapports techniques, puisque ceux-ci ne relèvent pas du SCAS.
+Vous pouvez encore utiliser [csasdowntex](https://github.com/pbs-assess/csasdowntex) pour les Rapports techniques, puisque ceux-ci ne relèvent pas du SCAS. Toutefois, l'équipe des publications des Rapports techniques préfère recevoir des fichiers .docx; nous recommandons donc d'utiliser csasdown, sauf si vous avez des besoins de mise en forme que seul csasdowntex permet de satisfaire.
 
 ## Comment contribuer
 

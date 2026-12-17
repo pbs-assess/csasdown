@@ -264,6 +264,7 @@ The .docx is written to `_book/`. Open it in Word and check it against the CSAS 
 
 ## Still using csasdowntex
 
-csasdowntex is still fine for reproducing older reports. 
-Technical Reports aren't CSAS documents, so you can keep making them with csasdowntex (although the publishing team would prefer you submit .docx files if possible). 
-Don't use it for new CSAS Research Documents or Science Responses.
+csasdowntex is still fine for reproducing older reports.
+You can also still use it for Technical Reports, since they aren't CSAS documents.
+However, the Technical Report publications team prefers .docx submissions, so we encourage using csasdown unless you have formatting needs that only csasdowntex can meet.
+Don't use csasdowntex for new CSAS Research Documents or Science Responses.
