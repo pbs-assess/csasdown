@@ -68,7 +68,7 @@ df2 <- data.frame(x = rnorm(10), y = rnorm(10))
 ggplot(df2, aes(x, y)) + geom_point() + theme_light()
 ```
 
-If you have an externally generated figure that you want to include, you can do it like the following. The aspect ratio is automatically detected from png and jpeg files. You can control the figure size via `out.width` or `fig.width`.
+If you have an externally generated figure that you want to include, you can do it like the following. The aspect ratio is taken from the image file. Control the figure size with `out.width` as a string with units, e.g., `out.width = "80%"` or `out.width = "6in"`; a plain number such as `out.width = 6` means pixels. `fig.width` and `fig.height` have no effect on existing images.
 
 ```{r}
 # pretend we generated this .png from some external R script:
