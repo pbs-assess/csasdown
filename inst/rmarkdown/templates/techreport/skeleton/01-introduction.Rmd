@@ -40,8 +40,7 @@ This is a reference to an appendix: Appendix \@ref(app:biology). And the other a
 set.seed(1)
 df1 <- data.frame(Year = 1:10, Index = round(rlnorm(10), 2))
 flextable(df1) |> 
-  set_table_properties(layout = "autofit") |>
-  set_caption(caption = "My caption.")
+  set_table_properties(layout = "autofit")
 ```
 
 ## Figures

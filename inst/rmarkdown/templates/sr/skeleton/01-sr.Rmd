@@ -42,8 +42,7 @@ This is a reference to a table: Table \@ref(tab:example-table).
 set.seed(1)
 df1 <- data.frame(Year = 1:10, Index = round(rlnorm(10), 2))
 flextable(df1) |> 
-  set_table_properties(layout = "autofit") |>
-  set_caption(caption = "My caption.")
+  set_table_properties(layout = "autofit")
 ```
 
 ```{r example-fig, fig.cap = "Figure showing random numbers."}
