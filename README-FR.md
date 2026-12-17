@@ -192,13 +192,14 @@ Le rapport hauteur/largeur provient du fichier image. Définissez la taille avec
 Créez un tableau:
 
 ````markdown
-```{r mon-tableau}
-flextable::flextable(data) |> 
-    set_caption(caption = "Ma légende de tableau.")
+```{r mon-tableau, tab.cap = "Ma légende de tableau."}
+flextable::flextable(data)
 ```
 ````
 
-Faites référence à ce tableau en utilisant `Table \@ref(tab:mon-tableau)`.
+Faites référence à ce tableau en utilisant `Tableau \@ref(tab:mon-tableau)`.
+
+Consultez la [vignette sur les tableaux](https://pbs-assess.github.io/csasdown/articles/tables.html) (en anglais) pour la mise en forme, la largeur des colonnes, les exigences d'accessibilité et la conversion des tableaux `kable()`.
 
 ### Pages en format paysage
 
