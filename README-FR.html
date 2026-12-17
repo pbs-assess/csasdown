@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/transitioning-from-csasdowntex.html">Transitioning from csasdowntex (LaTeX) to csasdown (.docx)</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json"></form></li>
@@ -39,7 +43,7 @@
 <p><a href="https://github.com/pbs-assess/csasdown/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/pbs-assess/csasdown/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <!-- badges: end --></p>
 <p>csasdown est un package R permettant de produire des documents reproductibles conformes aux exigences du SCCS à l’aide de R Markdown. Il prend en charge la préparation des Documents de recherche, des Réponses des sciences, des Rapports d’avis scientifique sur les pêches et des Rapports techniques, avec une sortie générée sous forme de fichiers <code>.docx</code>.</p>
 <p>Le package applique les exigences de mise en forme établies par le <a href="https://www.dfo-mpo.gc.ca/csas-sccs/index-fra.htm" class="external-link">Secrétariat canadien des avis scientifiques (SCAS)</a>, offre une prise en charge bilingue intégrée (français/anglais) et respecte les normes d’accessibilité requises pour les soumissions au SCAS. Pour les rapports techniques, les rapports manuscrits et les rapports statistiques, le package se conformes aux exigences établies par la <a href="https://science-libraries.canada.ca/fra/peches-oceans/" class="external-link">Bibliothèque du MPO</a> et décrites dans le <a href="https://publications.gc.ca/site/eng/9.874716/publication.html" class="external-link">Guide pour la préparation des séries de rapports scientifiques de Pêches et Océans Canada</a>.</p>
-<p>La version originale de csasdown, axée sur les sorties LaTeX et PDF, est toujours disponible sous le nom de <a href="https://github.com/pbs-assess/csasdowntex" class="external-link">csasdowntex</a>. Elle peut être utilisée pour reproduire des rapports antérieurs ou pour créer des Rapports techniques, mais ne doit pas être utilisée pour la soumission de nouveaux Documents de recherche ou de Réponses des sciences au SCCS.</p>
+<p>La version originale de csasdown, axée sur les sorties LaTeX et PDF, est toujours disponible sous le nom de <a href="https://github.com/pbs-assess/csasdowntex" class="external-link">csasdowntex</a>. Elle peut être utilisée pour reproduire des rapports antérieurs ou pour créer des Rapports techniques, mais nous recommandons de produire les Rapports techniques en format .docx avec csasdown, sauf en cas de besoins de mise en forme particuliers. N’utilisez pas csasdowntex pour de nouveaux Documents de recherche ou de nouvelles Réponses des sciences du SCAS.</p>
 <p><em>This README file is also <a href="README.html">available in English</a>.</em></p>
 <div class="section level2">
 <h2 id="caractéristiques">Caractéristiques<a class="anchor" aria-label="anchor" href="#caract%C3%A9ristiques"></a></h2>
@@ -227,8 +231,14 @@
 <a href="https://davidgohel.github.io/officer/" class="external-link"><strong>officer</strong></a> post-traite le document (injecte les pages préliminaires, remplace les signets, et assemble le document final)</li>
 </ol></div>
 <div class="section level2">
+<h2 id="transition-de-csasdown-latex-à-csasdown-docx">Transition de csasdown LaTeX à csasdown .docx<a class="anchor" aria-label="anchor" href="#transition-de-csasdown-latex-%C3%A0-csasdown-docx"></a></h2>
+<p>Consultez la <a href="https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html">vignette de transition</a> (en anglais) pour savoir comment passer d’un projet utilisant l’ancien csasdown basé sur LaTeX (csasdowntex) à csasdown avec une sortie .docx.</p>
+<p>Vous pouvez encore utiliser <a href="https://github.com/pbs-assess/csasdowntex" class="external-link">csasdowntex</a> pour les Rapports techniques, puisque ceux-ci ne relèvent pas du SCAS. Toutefois, l’équipe des publications des Rapports techniques préfère recevoir des fichiers .docx; nous recommandons donc d’utiliser csasdown, sauf si vous avez des besoins de mise en forme que seul csasdowntex permet de satisfaire.</p>
+</div>
+<div class="section level2">
 <h2 id="comment-contribuer">Comment contribuer<a class="anchor" aria-label="anchor" href="#comment-contribuer"></a></h2>
-<p>Les rapports de bogue et les demandes de fonctionnalités sont les bienvenus sur le <a href="https://github.com/pbs-assess/csasdown/issues" class="external-link">suivi des problèmes GitHub</a>.</p>
+<p>Les questions, les rapports de bogue et les demandes de fonctionnalités sont les bienvenus sur le <a href="https://github.com/pbs-assess/csasdown/issues" class="external-link">suivi des problèmes GitHub</a>. Consultez le <a href="CONTRIBUTING.html">guide de contribution</a> (en anglais) pour savoir comment contribuer au code ou à la documentation.</p>
+<p>Veuillez noter que le projet csasdown est publié avec un <a href="CODE_OF_CONDUCT.html">code de conduite des contributeurs</a> (en anglais). En contribuant à ce projet, vous acceptez d’en respecter les conditions.</p>
 </div>
 <div class="section level2">
 <h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a></h2>

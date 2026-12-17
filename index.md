@@ -21,10 +21,11 @@ Canada Science Report
 Series](https://cat.fsl-bsf.scitech.gc.ca/record=b4083317~S1).
 
 The original csasdown, which focused on LaTeX and PDF output, is still
-available as [csasdowntex](https://github.com/pbs-assess/csasdowntex)
-and can be used to reproduce legacy reports or create Technical Reports.
-It should not be used for submitting new CSAS Research Documents or
-Science Responses.
+available as [csasdowntex](https://github.com/pbs-assess/csasdowntex).
+It can be used to reproduce older reports or to create Technical
+Reports, although we encourage making Technical Reports as .docx files
+with csasdown unless you have specific formatting needs. Do not use
+csasdowntex for new CSAS Research Documents or Science Responses.
 
 *Ce fichier README est également [disponible en
 français](https://pbs-assess.github.io/csasdown/README-FR.md).*
@@ -306,14 +307,17 @@ csasdown uses a multi-stage rendering pipeline:
 
 ## Transitioning from LaTeX csasdown to .docx csasdown
 
-There are [some
-notes](https://github.com/pbs-assess/csasdown/wiki/Tips-for-transitioning-from-.tex-to-.docx-output)
-on the wiki about transitioning from the older LaTeX-based csasdown to
-the csasdown with .docx output.
+See the [transition
+vignette](https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html)
+for how to move a project from the older LaTeX-based csasdown
+(csasdowntex) to csasdown with .docx output.
 
-Note that it is still completely fine to use
-[csasdowntex](https://github.com/pbs-assess/csasdowntex) for Tech Report
-output since Tech Reports are not CSAS based.
+You can still use
+[csasdowntex](https://github.com/pbs-assess/csasdowntex) for Technical
+Reports, since they are not CSAS documents. However, the Technical
+Report publications team prefers .docx submissions, so we encourage
+using csasdown unless you have formatting needs that only csasdowntex
+can meet.
 
 ## Contributing
 

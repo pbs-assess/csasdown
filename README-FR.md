@@ -28,8 +28,10 @@ La version originale de csasdown, axée sur les sorties LaTeX et PDF, est
 toujours disponible sous le nom de
 [csasdowntex](https://github.com/pbs-assess/csasdowntex). Elle peut être
 utilisée pour reproduire des rapports antérieurs ou pour créer des
-Rapports techniques, mais ne doit pas être utilisée pour la soumission
-de nouveaux Documents de recherche ou de Réponses des sciences au SCCS.
+Rapports techniques, mais nous recommandons de produire les Rapports
+techniques en format .docx avec csasdown, sauf en cas de besoins de mise
+en forme particuliers. N’utilisez pas csasdowntex pour de nouveaux
+Documents de recherche ou de nouvelles Réponses des sciences du SCAS.
 
 *This README file is also [available in
 English](https://pbs-assess.github.io/csasdown/README.md).*
@@ -324,11 +326,35 @@ csasdown utilise un pipeline de rendu multi-étapes:
     document (injecte les pages préliminaires, remplace les signets, et
     assemble le document final)
 
+## Transition de csasdown LaTeX à csasdown .docx
+
+Consultez la [vignette de
+transition](https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html)
+(en anglais) pour savoir comment passer d’un projet utilisant l’ancien
+csasdown basé sur LaTeX (csasdowntex) à csasdown avec une sortie .docx.
+
+Vous pouvez encore utiliser
+[csasdowntex](https://github.com/pbs-assess/csasdowntex) pour les
+Rapports techniques, puisque ceux-ci ne relèvent pas du SCAS. Toutefois,
+l’équipe des publications des Rapports techniques préfère recevoir des
+fichiers .docx; nous recommandons donc d’utiliser csasdown, sauf si vous
+avez des besoins de mise en forme que seul csasdowntex permet de
+satisfaire.
+
 ## Comment contribuer
 
-Les rapports de bogue et les demandes de fonctionnalités sont les
-bienvenus sur le [suivi des problèmes
-GitHub](https://github.com/pbs-assess/csasdown/issues).
+Les questions, les rapports de bogue et les demandes de fonctionnalités
+sont les bienvenus sur le [suivi des problèmes
+GitHub](https://github.com/pbs-assess/csasdown/issues). Consultez le
+[guide de
+contribution](https://pbs-assess.github.io/csasdown/CONTRIBUTING.md) (en
+anglais) pour savoir comment contribuer au code ou à la documentation.
+
+Veuillez noter que le projet csasdown est publié avec un [code de
+conduite des
+contributeurs](https://pbs-assess.github.io/csasdown/CODE_OF_CONDUCT.md)
+(en anglais). En contribuant à ce projet, vous acceptez d’en respecter
+les conditions.
 
 ## Licence
 
