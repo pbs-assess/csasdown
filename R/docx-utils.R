@@ -1264,6 +1264,12 @@ make_auto_fig_alt_hook <- function() {
     if (is.null(options$fig.cap)) return(options)
 
     captions <- options$fig.cap
+    if (is.language(captions)) {
+      captions <- tryCatch(
+        eval(captions, knitr::knit_global()),
+        error = function(e) ""
+      )
+    }
     captions <- captions[!is.na(captions)]
     if (!length(captions)) return(options)
 

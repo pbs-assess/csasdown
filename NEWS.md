@@ -1,5 +1,9 @@
 # csasdown development version
 
+* Fix figure captions given as R objects (e.g., `fig.cap = my_cap`), which
+  errored, and `fig.cap = I(my_cap)`, which warned and skipped a number in the
+  automatic figure alt text. #53
+
 * Add `french` argument to `draft()`. `draft("fsar", french = TRUE)` and
   `draft("fsrr", french = TRUE)` set `french: true` and use French section
   headings and French context placeholder text. English FSAR/FSRR drafts no

@@ -137,3 +137,27 @@ test_that("auto_alt_text skips chunks without figure captions", {
 
   expect_null(options$fig.alt)
 })
+
+test_that("auto_alt_text handles unevaluated fig.cap expressions", {
+  output <- resdoc_docx()
+  hook <- output$knitr$opts_hooks$auto_alt_text
+  assign("csasdown_test_cap", "A caption.", envir = knitr::knit_global())
+  on.exit(rm("csasdown_test_cap", envir = knitr::knit_global()), add = TRUE)
+
+  expect_no_warning(first <- hook(list(
+    auto_alt_text = TRUE,
+    fig.cap = quote(csasdown_test_cap)
+  )))
+  expect_no_warning(second <- hook(list(
+    auto_alt_text = TRUE,
+    fig.cap = quote(I(csasdown_test_cap))
+  )))
+  third <- hook(list(
+    auto_alt_text = TRUE,
+    fig.cap = quote(object_made_in_chunk)
+  ))
+
+  expect_equal(first$fig.alt, "Figure 1")
+  expect_equal(second$fig.alt, "Figure 2")
+  expect_equal(third$fig.alt, "Figure 3")
+})
