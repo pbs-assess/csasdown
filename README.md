@@ -272,7 +272,9 @@ Note that it is still completely fine to use [csasdowntex](https://github.com/pb
 
 ## Contributing
 
-Bug reports and feature requests are welcome on the [GitHub issue tracker](https://github.com/pbs-assess/csasdown/issues).
+Questions, bug reports, and feature requests are welcome on the [GitHub issue tracker](https://github.com/pbs-assess/csasdown/issues). See the [contributing guide](.github/CONTRIBUTING.md) for how to contribute code or documentation.
+
+Please note that the csasdown project is released with a [Contributor Code of Conduct](.github/CODE_OF_CONDUCT.md). By contributing to this project, you agree to abide by its terms.
 
 ## License
 
