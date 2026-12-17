@@ -265,9 +265,17 @@ csasdown utilise un pipeline de rendu multi-étapes:
 2. [**officedown**](https://davidgohel.github.io/officedown/) convertit en Word avec les styles du SCAS
 3. [**officer**](https://davidgohel.github.io/officer/) post-traite le document (injecte les pages préliminaires, remplace les signets, et assemble le document final)
 
+## Transition de csasdown LaTeX à csasdown .docx
+
+Consultez la [vignette de transition](https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html) (en anglais) pour savoir comment passer d'un projet utilisant l'ancien csasdown basé sur LaTeX (csasdowntex) à csasdown avec une sortie .docx.
+
+Notez qu'il est tout à fait acceptable d'utiliser [csasdowntex](https://github.com/pbs-assess/csasdowntex) pour les Rapports techniques, puisque ceux-ci ne relèvent pas du SCAS.
+
 ## Comment contribuer
 
-Les rapports de bogue et les demandes de fonctionnalités sont les bienvenus sur le [suivi des problèmes GitHub](https://github.com/pbs-assess/csasdown/issues).
+Les questions, les rapports de bogue et les demandes de fonctionnalités sont les bienvenus sur le [suivi des problèmes GitHub](https://github.com/pbs-assess/csasdown/issues). Consultez le [guide de contribution](.github/CONTRIBUTING.md) (en anglais) pour savoir comment contribuer au code ou à la documentation.
+
+Veuillez noter que le projet csasdown est publié avec un [code de conduite des contributeurs](.github/CODE_OF_CONDUCT.md) (en anglais). En contribuant à ce projet, vous acceptez d'en respecter les conditions.
 
 ## Licence
 

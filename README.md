@@ -266,7 +266,7 @@ csasdown uses a multi-stage rendering pipeline:
 
 ## Transitioning from LaTeX csasdown to .docx csasdown
 
-There are [some notes](https://github.com/pbs-assess/csasdown/wiki/Tips-for-transitioning-from-.tex-to-.docx-output) on the wiki about transitioning from the older LaTeX-based csasdown to the csasdown with .docx output.
+See the [transition vignette](https://pbs-assess.github.io/csasdown/articles/transitioning-from-csasdowntex.html) for how to move a project from the older LaTeX-based csasdown (csasdowntex) to csasdown with .docx output.
 
 Note that it is still completely fine to use [csasdowntex](https://github.com/pbs-assess/csasdowntex) for Tech Report output since Tech Reports are not CSAS based. 
 
