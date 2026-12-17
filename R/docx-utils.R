@@ -1391,26 +1391,37 @@ make_auto_fig_alt_hook <- function() {
   }
 }
 
-#' Warn once about numeric out.width/out.height that look like inches
+#' Warn once about out.width/out.height values that give unexpected sizes
 #'
 #' knitr treats numeric `out.width`/`out.height` as pixels, so a value such as
-#' `out.width = 6.5` gives a tiny figure.
+#' `out.width = 6.5` gives a tiny figure. A percentage `out.height` is taken
+#' relative to the text width in Word, which distorts the figure.
 #' @keywords internal
 #' @noRd
 make_out_size_hook <- function() {
-  warned <- FALSE
+  warned_px <- FALSE
+  warned_pct <- FALSE
   function(options) {
-    if (warned) return(options)
-    for (opt in c("out.width", "out.height")) {
-      x <- options[[opt]]
-      if (is.numeric(x) && length(x) == 1L && x < 20) {
-        cli::cli_warn(c(
-          "{.code {opt} = {x}} is interpreted by knitr as {x} pixels.",
-          "i" = "Use a string with units instead, e.g. {.code {opt} = \"{x}in\"} or {.code \"100%\"}."
-        ))
-        warned <<- TRUE
-        break
+    if (!warned_px) {
+      for (opt in c("out.width", "out.height")) {
+        x <- options[[opt]]
+        if (is.numeric(x) && length(x) == 1L && x < 20) {
+          cli::cli_warn(c(
+            "{.code {opt} = {x}} is interpreted by knitr as {x} pixels.",
+            "i" = "Use a string with units instead, e.g. {.code {opt} = \"{x}in\"} or {.code \"100%\"}."
+          ))
+          warned_px <<- TRUE
+          break
+        }
       }
+    }
+    h <- options$out.height
+    if (!warned_pct && is.character(h) && length(h) == 1L && grepl("%\\s*$", h)) {
+      cli::cli_warn(c(
+        "{.code out.height = \"{h}\"} is relative to the text width in Word and will distort the figure.",
+        "i" = "Set only {.code out.width} so the height follows the image's aspect ratio."
+      ))
+      warned_pct <<- TRUE
     }
     options
   }

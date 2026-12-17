@@ -12,6 +12,13 @@
 * Warn when `out.width` or `out.height` is a small number such as `6.5`, which
   knitr interprets as pixels rather than inches. #53
 
+* Warn when `out.height` is a percentage, which Word takes relative to the
+  text width and which distorts the figure. #53
+
+* Require officedown >= 0.4.3. Older versions error on `out.width` values with
+  units (e.g., `"6.5in"`) and scale included images by `fig.width`/`fig.height`
+  rather than the image's own aspect ratio. #53
+
 * Add `french` argument to `draft()`. `draft("fsar", french = TRUE)` and
   `draft("fsrr", french = TRUE)` set `french: true` and use French section
   headings and French context placeholder text. English FSAR/FSRR drafts no
